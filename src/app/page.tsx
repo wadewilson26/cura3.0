@@ -1,3 +1,9 @@
+import { Chat } from "@/components/chat/chat";
+
 export default function Home() {
-  return <></>;
+  return (
+    <main className="flex h-screen flex-col items-center justify-center bg-background p-4">
+      <Chat />
+    </main>
+  );
 }
