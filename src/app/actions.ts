@@ -65,9 +65,9 @@ export async function getAiResponse(history: ChatHistory): Promise<string> {
       tools: [{ name: 'google_search' }],
     });
     
-    const textResponse = response.text();
+    const textResponse = response.text;
     if (!textResponse) {
-      const toolResponse = response.toolRequest();
+      const toolResponse = response.toolRequest;
       if (toolResponse) {
           // In a real app, you would handle the tool call here.
           // For now, we'll return a placeholder.
