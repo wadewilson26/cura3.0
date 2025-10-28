@@ -2,7 +2,6 @@
 
 import type { User } from 'firebase/auth';
 import { createContext, useContext, useEffect, useState } from 'react';
-import { signInAnonymously, AuthErrorCodes } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { Loader2 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -22,24 +21,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged(async (firebaseUser) => {
-      if (firebaseUser) {
-        setUser(firebaseUser);
+      setUser(firebaseUser);
+      setLoading(false);
+    }, (e) => {
+        console.error("Auth state change error:", e);
+        setError("There was an issue with authentication. Please check your Firebase configuration.");
         setLoading(false);
-      } else {
-        try {
-          const userCredential = await signInAnonymously(auth);
-          setUser(userCredential.user);
-        } catch (e: any) {
-          console.error("Anonymous sign-in failed:", e);
-          if (e.code === AuthErrorCodes.OPERATION_NOT_ALLOWED || e.code === 'auth/configuration-not-found') {
-            setError("Anonymous sign-in is not enabled in your Firebase project. Please enable it in the Firebase Console: Authentication > Sign-in method > Add new provider > Anonymous.");
-          } else {
-            setError("Anonymous sign-in failed. Please check your Firebase configuration and network connection.");
-          }
-        } finally {
-          setLoading(false);
-        }
-      }
     });
 
     return () => unsubscribe();
