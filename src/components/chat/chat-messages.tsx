@@ -12,19 +12,22 @@ interface ChatMessagesProps {
 }
 
 export function ChatMessages({ messages, isLoading }: ChatMessagesProps) {
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const scrollViewportRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (scrollAreaRef.current) {
-      scrollAreaRef.current.scrollTo({
-        top: scrollAreaRef.current.scrollHeight,
-        behavior: 'smooth',
-      });
+    if (scrollViewportRef.current) {
+        const viewport = scrollViewportRef.current.querySelector('div');
+        if (viewport) {
+            viewport.scrollTo({
+                top: viewport.scrollHeight,
+                behavior: 'smooth',
+            });
+        }
     }
   }, [messages, isLoading]);
 
   return (
-    <ScrollArea className="flex-1 px-4" viewportRef={scrollAreaRef}>
+    <ScrollArea className="flex-1 px-4" ref={scrollViewportRef}>
       <div className="space-y-6 py-6">
         <AnimatePresence>
           {messages.map((message, index) => (
